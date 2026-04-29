@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block stylesheets %}
+  <script src="https://cdn.tailwindcss.com"></script>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}
+
+{% block body %}
+  <main class="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md">
+      <div class="flex flex-col items-center mb-8">
+        <div class="w-12 h-12 flex items-center justify-center rounded-lg bg-blue-50 mb-3" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="2" stroke="#155DFC" stroke-width="2.5" fill="#DBEAFE"/>
+            <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" font-family="Arimo, sans-serif" font-size="12" font-weight="700" fill="#155DFC">$</text>
+          </svg>
+        </div>
+        <h1 class="text-3xl font-bold text-gray-900">Se connecter</h1>
+        <p class="mt-2 text-sm text-gray-600">Ou <a href="{{ path('app_register') }}" class="text-blue-600 font-medium">créez un compte gratuitement</a></p>
+      </div>
+
+      <section class="bg-white rounded-xl shadow-sm border border-gray-100 p-8" aria-label="Se connecter">
+        <form method="post" action="{{ path('app_login') }}" class="space-y-5">
+          {% if error %}
+            <div class="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+              {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
+          {% endif %}
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700" for="email">Adresse e-mail</label>
+            <input class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" type="email" id="email" name="email" value="{{ last_username }}" required autofocus>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700" for="password">Mot de passe</label>
+            <input class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" type="password" id="password" name="password" required>
+          </div>
+
+          <button type="submit" class="w-full inline-flex justify-center items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">Se connecter</button>
+        </form>
+      </section>
+    </div>
+  </main>
+{% endblock %}

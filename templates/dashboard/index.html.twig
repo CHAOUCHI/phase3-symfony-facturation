@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block stylesheets %}
+  <script src="https://cdn.tailwindcss.com"></script>
+{% endblock %}
+
+{% block body %}
+
+    <!-- Main content -->
+    <section class="flex-1 p-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between mb-6">
+          <h1 class="text-2xl font-bold text-gray-900">Tableau de bord</h1>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+          <div class="bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+            <div class="flex items-start justify-between">
+              <div class="flex items-center gap-3">
+                <div class="p-2 bg-blue-50 rounded-md text-blue-600">
+                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" aria-hidden="true">
+                    <path d="M4.66667 2.33333V25.6667L7 24.5L9.33333 25.6667L11.6667 24.5L14 25.6667L16.3333 24.5L18.6667 25.6667L21 24.5L23.3333 25.6667V2.33333L21 3.5L18.6667 2.33333L16.3333 3.5L14 2.33333L11.6667 3.5L9.33333 2.33333L7 3.5L4.66667 2.33333Z" stroke="currentColor" stroke-width="2.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M18.6667 9.33333H11.6667C11.0478 9.33333 10.4543 9.57917 10.0168 10.0168C9.57917 10.4543 9.33333 11.0478 9.33333 11.6667C9.33333 12.2855 9.57917 12.879 10.0168 13.3166C10.4543 13.7542 11.0478 14 11.6667 14H16.3333C16.9522 14 17.5457 14.2458 17.9832 14.6834C18.4208 15.121 18.6667 15.7145 18.6667 16.3333C18.6667 16.9522 18.4208 17.5457 17.9832 17.9832C17.5457 18.4208 16.9522 18.6667 16.3333 18.6667H9.33333" stroke="currentColor" stroke-width="2.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 20.4167V7.58333" stroke="currentColor" stroke-width="2.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-sm text-gray-500">Chiffre d'affaires (Payé)</div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 text-2xl font-semibold text-gray-900">{{ summary.totalRevenue|number_format(0, ',', ' ') }} €</div>
+          </div>
+
+          <div class="bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+            <div class="text-sm text-gray-500">Factures en attente</div>
+            <div class="mt-3 text-2xl font-semibold text-gray-900">{{ summary.invoicesCount }}</div>
+          </div>
+
+          <div class="bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+            <div class="text-sm text-gray-500">Clients</div>
+            <div class="mt-3 text-2xl font-semibold text-gray-900">{{ summary.clientsCount }}</div>
+          </div>
+
+          <div class="bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+            <div class="text-sm text-gray-500">Produits</div>
+            <div class="mt-3 text-2xl font-semibold text-gray-900">{{ summary.productsCount }}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white border border-gray-100 rounded-xl p-6 shadow-sm">
+            <h2 class="text-lg font-medium text-gray-900 mb-4">Chiffre d'affaires mensuel</h2>
+            <div class="h-48 flex items-end gap-4">
+              {% set max = summary.monthlyMax|default(1) %}
+              {% for m in summary.monthly|default([0,0,0,0,0,0,0,0,0,0,0,0]) %}
+                {% set h = (m / max * 160)|round(0, 'floor') %}
+                <div class="flex flex-col items-center">
+                  <div class="w-6 bg-blue-600 rounded-t" style="height: {{ h }}px"></div>
+                  <span class="text-xs text-gray-500 mt-2">{{ loop.index0 == 0 ? 'Jan' : (loop.index0 == 1 ? 'Fév' : (loop.index0 == 2 ? 'Mar' : (loop.index0 == 3 ? 'Avr' : (loop.index0 == 4 ? 'Mai' : (loop.index0 == 5 ? 'Juin' : (loop.index0 == 6 ? 'Juil' : (loop.index0 == 7 ? 'Aoû' : (loop.index0 == 8 ? 'Sep' : (loop.index0 == 9 ? 'Oct' : (loop.index0 == 10 ? 'Nov' : 'Déc')))))))))) }}</span>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="bg-white border border-gray-100 rounded-xl p-6 shadow-sm">
+            <h2 class="text-lg font-medium text-gray-900 mb-4">Actions rapides</h2>
+            <div class="space-y-3">
+              <a href="#" class="block px-4 py-3 bg-blue-50 text-blue-700 rounded-md">Créer une facture</a>
+              <a href="#" class="block px-4 py-3 bg-gray-50 text-gray-700 rounded-md">Ajouter un client</a>
+              <a href="{{ path('product_new') }}" class="block px-4 py-3 bg-gray-50 text-gray-700 rounded-md">Créer un produit / service</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}
