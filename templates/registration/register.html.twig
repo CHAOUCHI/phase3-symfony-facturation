@@ -1,0 +1,65 @@
+{% extends 'auth_layout.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block auth_content %}
+<div class="flex flex-col items-center justify-center min-h-screen bg-slate-50 p-6">
+    {# Icône / Logo #}
+    <div class="mb-8 bg-blue-600 p-3 rounded-lg shadow-lg">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+    </div>
+
+    {# Carte d'inscription #}
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-xl border border-slate-100 p-10">
+        <h1 class="text-3xl font-bold text-center text-slate-800 mb-2">Créez votre compte</h1>
+        <p class="text-center text-slate-500 mb-10">
+            Ou <a href="{{ path('app_login') }}" class="text-blue-600 hover:underline font-medium">connectez-vous</a>
+        </p>
+
+        {{ form_start(registrationForm, {'attr': {'class': 'space-y-6'}}) }}
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold text-slate-700 ml-1">Prénom</label>
+                    {{ form_widget(registrationForm.first_name, {'attr': {'class': 'w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-blue-50 focus:border-blue-500 transition-all outline-none', 'placeholder': 'Jean'}}) }}
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold text-slate-700 ml-1">Nom</label>
+                    {{ form_widget(registrationForm.last_name, {'attr': {'class': 'w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-blue-50 focus:border-blue-500 transition-all outline-none', 'placeholder': 'Dupont'}}) }}
+                </div>
+            </div>
+            
+            <div class="space-y-2">
+                <label class="text-sm font-semibold text-slate-700 ml-1">Adresse Email</label>
+                {{ form_widget(registrationForm.email, {'attr': {'class': 'w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-blue-50 focus:border-blue-500 transition-all outline-none', 'placeholder': 'nom@exemple.com'}}) }}
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-sm font-semibold text-slate-700 ml-1">Mot de passe</label>
+                {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-blue-50 focus:border-blue-500 transition-all outline-none', 'placeholder': '••••••••'}}) }}
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-sm font-semibold text-slate-700 ml-1">Raison Sociale</label>
+                {{ form_widget(registrationForm.company_name, {'attr': {'class': 'w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-blue-50 focus:border-blue-500 transition-all outline-none', 'placeholder': 'Tech Solutions'}}) }}
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-sm font-semibold text-slate-700 ml-1">IBAN</label>
+                {{ form_widget(registrationForm.iban, {'attr': {'class': 'w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-blue-50 focus:border-blue-500 transition-all outline-none font-mono', 'placeholder': 'FR76 1234...'}}) }}
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-sm font-semibold text-slate-700 ml-1">SIRET</label>
+                {{ form_widget(registrationForm.siret, {'attr': {'class': 'w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-blue-50 focus:border-blue-500 transition-all outline-none font-mono', 'placeholder': 'FR76 1234...'}}) }}
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-200 transform transition-all active:scale-[0.98] mt-4">
+                Créer mon compte
+            </button>
+        {{ form_end(registrationForm) }}
+    </div>
+</div>
+{% endblock %}
