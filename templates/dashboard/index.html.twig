@@ -75,13 +75,18 @@
                 <span class="text-blue-600 group-hover:translate-x-1 transition">→</span>
             </div>
             
-            <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 flex justify-between items-center group cursor-pointer hover:bg-blue-100 transition">
-                <div>
-                    <p class="text-gray-700 font-bold">Ajouter un client</p>
-                    <p class="text-gray-500 text-xs">Gérer le répertoire</p>
-                </div>
-                <span class="text-gray-400 group-hover:translate-x-1 transition">→</span>
+        <a href="{{ path('app_client_index') }}"
+            class="bg-gray-50 p-6 rounded-2xl border border-gray-100 flex justify-between items-center group hover:bg-blue-100 transition">
+
+            <div>
+                <p class="text-gray-700 font-bold">Ajouter un client</p>
+                <p class="text-gray-500 text-xs">Gérer le répertoire</p>
             </div>
+
+            <span class="text-gray-400 group-hover:translate-x-1 transition">
+                →
+            </span>
+        </a>
 
             <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 flex justify-between items-center group cursor-pointer hover:bg-blue-100 transition">
                 <div>
